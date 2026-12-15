@@ -5,5 +5,5 @@ import com.example.hospital_management_system.invoice.dto.request.CreateInvoiceI
 
 public interface InvoiceItemService {
 
-    void create(CreateInvoiceItemRequest request) throws NotFoundException;
+    void create(Long id , CreateInvoiceItemRequest request) throws NotFoundException;
 }

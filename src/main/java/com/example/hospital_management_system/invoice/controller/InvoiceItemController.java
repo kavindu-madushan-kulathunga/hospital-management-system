@@ -20,9 +20,9 @@ public class InvoiceItemController {
         this.invoiceItemService = invoiceItemService;
     }
 
-    @PostMapping(value = "/invoiceItems/{invoiceId}")
-    public void createInvoiceItem(@PathVariable("invoiceId") @RequestBody @Valid CreateInvoiceItemRequest request)throws NotFoundException{
+    @PostMapping(value = "/invoices/{invoiceId}/items")
+    public void createInvoiceItem(@PathVariable("invoiceId") Long id , @RequestBody @Valid CreateInvoiceItemRequest request)throws NotFoundException{
 
-        invoiceItemService.create(request);
+        invoiceItemService.create(id , request);
     }
 }
