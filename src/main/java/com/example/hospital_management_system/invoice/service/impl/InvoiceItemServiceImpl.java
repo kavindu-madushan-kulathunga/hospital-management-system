@@ -15,6 +15,8 @@ import com.example.hospital_management_system.pharmacy.repository.DrugRepository
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+
 @Service
 public class InvoiceItemServiceImpl implements InvoiceItemService {
 
@@ -71,7 +73,9 @@ public class InvoiceItemServiceImpl implements InvoiceItemService {
             invoiceItem.setUnitPrice(inventory.getSellingPrice());
 
             invoiceItem.setTotalPrice(
-                    inventory.getSellingPrice() * requestedQuantity
+                    inventory.getSellingPrice().multiply(
+                            BigDecimal.valueOf(requestedQuantity)
+                    )
             );
 
             inventory.setQuantity(

@@ -1,13 +1,18 @@
 package com.example.hospital_management_system.invoice.model;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.springframework.data.annotation.CreatedDate;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Date;
 
 @Entity
+@Getter
+@Setter
 public class Payment {
 
     @Id
@@ -20,7 +25,7 @@ public class Payment {
     @CreationTimestamp
     private LocalDateTime paymentDate;
 
-    private Double amountPaid;
+    private BigDecimal amountPaid;
 
     @ManyToOne
     @JoinColumn(name = "invoice_id" , nullable = false)

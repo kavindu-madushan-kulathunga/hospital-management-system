@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
@@ -18,8 +19,8 @@ public class Inventory {
 
     private String batchNumber;
     private LocalDate expiryDate;
-    private Double purchasePrice;
-    private Double sellingPrice;
+    private BigDecimal purchasePrice;
+    private BigDecimal sellingPrice;
     private Integer quantity;
     private Integer minimumStockLevel;
 

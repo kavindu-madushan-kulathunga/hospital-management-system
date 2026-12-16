@@ -7,6 +7,7 @@ import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.springframework.data.annotation.CreatedDate;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -23,10 +24,10 @@ public class Invoice {
     @Column(unique = true , nullable = false)
     private String invoiceNumber;
 
-    private double serviceCharge;
-    private Double subtotalAmount;
-    private Double discountAmount;
-    private Double totalAmount;
+    private BigDecimal serviceCharge;
+    private BigDecimal subtotalAmount;
+    private BigDecimal discountAmount;
+    private BigDecimal totalAmount;
 
     @Enumerated(EnumType.STRING)
     private PaymentStatus status;
